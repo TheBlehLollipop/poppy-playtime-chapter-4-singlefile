@@ -2,6 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+(async()=>{if(self.crossOriginIsolated||!('serviceWorker' in navigator))return;
+try{await navigator.serviceWorker.register('coi-sw.js');
+if(!navigator.serviceWorker.controller&&!sessionStorage.coiReloaded){sessionStorage.coiReloaded='1';await navigator.serviceWorker.ready;location.reload();}}catch(e){console.error(e)}})();
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Viewer</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
@@ -55,7 +61,7 @@
 </script>
 <script>
   const status = document.getElementById("status");
-  const REMOTE = "https://ppch4-private.theblehlollipop.workers.dev/_k/46f0ef13ccf93518195237e99819a134d719b80eae188c9c/";
+  const REMOTE = "https://lumen-assets.theblehlollipop.workers.dev/_k/46f0ef13ccf93518195237e99819a134d719b80eae188c9c/";
   const parts = ["game.wasm.0", "game.wasm.1", "game.wasm.2", "game.wasm.3", "game.wasm.4", "game.wasm.5", "game.wasm.6", "game.wasm.7", "game.wasm.8", "game.wasm.9", "game.wasm.10", "game.wasm.11", "game.wasm.12", "game.wasm.13", "game.wasm.14", "game.wasm.15", "game.wasm.16", "game.wasm.17", "game.wasm.18", "game.wasm.19"];
   if ((new URLSearchParams(location.search).get("gpuprof") || "").startsWith("1")) window.uewGpuProfile = 1;
   // ?res=960x540: the game starts at that screen size (smaller = fewer pixels to draw = faster); the page stretches it to the window
